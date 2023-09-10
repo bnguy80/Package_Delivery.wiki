@@ -6,12 +6,12 @@ https://refactoring.guru/design-patterns/strategy
 class LoadingStrategy(ABC):
 
     @abstractmethod
-    def load_packages(self):
+    def load_packages(self, packages, graph):
         pass
 # Concrete class
 class NearestNeighbor(LoadingStrategy):
 
-    def load_packages(self):
+    def load_packages(self, packages, graph):
         return "Loaded packages using Nearest Neighbor Algorithm"
 
 # Refinement using Two-Opt
@@ -21,7 +21,7 @@ class TwoOptRefinement(LoadingStrategy):
         self.base_strategy = base_strategy
 
     def load_packages(self, packages, graph):
-        initial_route = self.base_strategy.find_route(packages, graph)
+        initial_route = self.base_strategy.load_packages(packages, graph)
         optimized_route = self._apply_two_opt(initial_route, graph)
         return optimized_route
 
@@ -37,11 +37,11 @@ class DeliveryManager:
     def set_strategy(self, strategy: LoadingStrategy):
         self._strategy = strategy
 
-    def execute_strategy(self):
-        return self._strategy.load_packages()
+    def execute_strategy(self, packages, graph):
+        return self._strategy.load_packages(packages, graph)
 
 # Usage
-base_strategy = NearestNeighborStrategy()
+base_strategy = NearestNeighbor()
 refined_strategy = TwoOptRefinement(base_strategy)
 manager = DeliveryManager(refined_strategy)
 
