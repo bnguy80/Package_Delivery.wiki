@@ -14,6 +14,20 @@ class NearestNeighbor(LoadingStrategy):
     def load_packages(self):
         return "Loaded packages using Nearest Neighbor Algorithm"
 
+# Refinement using Two-Opt
+class TwoOptRefinement(LoadingStrategy):
+
+    def __init__(self, base_strategy):
+        self.base_strategy = base_strategy
+
+    def load_packages(self, packages, graph):
+        initial_route = self.base_strategy.find_route(packages, graph)
+        optimized_route = self._apply_two_opt(initial_route, graph)
+        return optimized_route
+
+    def _apply_two_opt(self, route, graph):
+        # Implementation of the Two-opt algorithm to refine the route
+        pass
 # Context Class, need to figure out implementation to deal with delivering packages on trucks
 class DeliveryManager:
 
@@ -25,6 +39,11 @@ class DeliveryManager:
 
     def execute_strategy(self):
         return self._strategy.load_packages()
+
+# Usage
+base_strategy = NearestNeighborStrategy()
+refined_strategy = TwoOptRefinement(base_strategy)
+manager = DeliveryManager(refined_strategy)
 
 manager = DeliveryManager(NearestNeighbor())
 manager.set_strategy(Dijkstra())...
